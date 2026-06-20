@@ -1,0 +1,9 @@
+{
+  "voice_id": "john-rhys-davies",
+  "model": "simba-english",
+  "language": "en-US",
+  "url": "https://api.speechify.ai/v1/audio/speech",
+  "request_delay": 15,
+  "timeout": 180,
+  "api_key": "REPLACE_WITH_YOUR_SPEECHIFY_API_KEY"
+}

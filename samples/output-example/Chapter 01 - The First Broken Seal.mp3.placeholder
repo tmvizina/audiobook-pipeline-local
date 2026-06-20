@@ -1,0 +1,17 @@
+Placeholder. FINAL DELIVERED chapter audio (the naming + tagging contract).
+
+The internal _gen/ch01/ch01_stitched.mp3 is renamed to the chapter's
+display_name from chunk_manifest.pretty.json:
+
+    Chapter 01 - The First Broken Seal.mp3
+
+ID3 tags on the delivered file (verbatim from the POC's "Finished and named/"
+copy of this exact chapter):
+
+    title = Chapter 01 - The First Broken Seal     (chapter display name)
+    album = The Road Beneath Dragon Wings          (BOOK TITLE -- groups all
+                                                    chapters as one audiobook)
+    track = 3/51                                   (chapter order / total)
+
+Players key off ALBUM for audiobook grouping and off FILENAME (and track) for
+chapter order. See the README "Output naming + tagging contract" section.

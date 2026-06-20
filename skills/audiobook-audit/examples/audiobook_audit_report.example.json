@@ -1,0 +1,110 @@
+{
+  "project": "audiobook_audit",
+  "created_at": "2026-06-12T18:24:01.117482+00:00",
+  "settings": {
+    "whisper_model": "medium",
+    "device": "cuda",
+    "language": "en",
+    "second_whisper_pass": false,
+    "compute_type": "float16",
+    "sentence_similarity_threshold": 0.78,
+    "paragraph_similarity_threshold": 0.82,
+    "mangled_low_band": 0.45,
+    "mangled_high_band": 0.78,
+    "repair_confidence_threshold": 0.75,
+    "min_missing_phrase_chars": 12
+  },
+  "summary": {
+    "chunks_total": 3,
+    "chunks_passed": 1,
+    "chunks_flagged": 2,
+    "chunks_failed": 0,
+    "critical_issues": 1,
+    "major_issues": 1,
+    "minor_issues": 1,
+    "needs_repair_count": 2,
+    "needs_human_review_count": 1
+  },
+  "chunks": [
+    {
+      "chunk_id": "ch00_0037",
+      "source_file": "chunks/ch00_0037.txt",
+      "audio_file": "audio/ch00_0037.mp3",
+      "duration_seconds": 41.23,
+      "status": "flagged",
+      "overall_similarity": 0.71,
+      "issues": [
+        {
+          "issue_id": "ch00_0037_001",
+          "type": "missing_sentence",
+          "severity": "major",
+          "confidence": 0.84,
+          "needs_repair": true,
+          "needs_human_review": false,
+          "source_text": "She paused at the threshold, listening for footsteps that never came.",
+          "transcript_text": "",
+          "context_before": "The hallway was darker than she remembered.",
+          "context_after": "Then she stepped inside.",
+          "estimated_start_seconds": 14.82,
+          "estimated_end_seconds": 16.04,
+          "timestamp_confidence": "insertion_point",
+          "recommended_action": "regenerate_clip",
+          "notes": "Best similarity 0.21 below sentence threshold 0.78; paragraph similarity 0.62."
+        },
+        {
+          "issue_id": "ch00_0037_002",
+          "type": "mangled_sentence",
+          "severity": "minor",
+          "confidence": 0.51,
+          "needs_repair": false,
+          "needs_human_review": true,
+          "source_text": "Eleanor whispered a name only the dead could remember.",
+          "transcript_text": "Elena whispered a name only the dead could remember.",
+          "context_before": "Then she stepped inside.",
+          "context_after": "The candle guttered.",
+          "estimated_start_seconds": 22.10,
+          "estimated_end_seconds": 25.36,
+          "timestamp_confidence": "exact",
+          "recommended_action": "inspect_boundary",
+          "notes": "Similarity 0.68 between 0.45 and 0.78."
+        }
+      ]
+    },
+    {
+      "chunk_id": "ch00_0038",
+      "source_file": "chunks/ch00_0038.txt",
+      "audio_file": "audio/ch00_0038.mp3",
+      "duration_seconds": 53.04,
+      "status": "flagged",
+      "overall_similarity": 0.42,
+      "issues": [
+        {
+          "issue_id": "ch00_0038_001",
+          "type": "missing_paragraph",
+          "severity": "critical",
+          "confidence": 0.92,
+          "needs_repair": true,
+          "needs_human_review": false,
+          "source_text": "He had not known the house could feel so empty. It pressed in on him from every wall, every silent doorway, every photograph on the mantel that suddenly looked like an accusation.",
+          "transcript_text": "",
+          "context_before": "He sat down on the bottom step.",
+          "context_after": "He counted to ten and tried to stand up again.",
+          "estimated_start_seconds": 18.94,
+          "estimated_end_seconds": 19.51,
+          "timestamp_confidence": "insertion_point",
+          "recommended_action": "regenerate_clip",
+          "notes": "Paragraph similarity 0.12 below threshold 0.82; 100% of its sentences also failed sentence-level matching."
+        }
+      ]
+    },
+    {
+      "chunk_id": "ch01_0001",
+      "source_file": "chunks/ch01_0001.txt",
+      "audio_file": "audio/ch01_0001.mp3",
+      "duration_seconds": 38.17,
+      "status": "passed",
+      "overall_similarity": 0.97,
+      "issues": []
+    }
+  ]
+}

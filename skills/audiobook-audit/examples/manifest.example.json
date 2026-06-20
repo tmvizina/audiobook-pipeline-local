@@ -1,0 +1,20 @@
+{
+  "project": "my_audiobook",
+  "chunks": [
+    {
+      "chunk_id": "ch00_0037",
+      "source_file": "../chunks/ch00_0037.txt",
+      "audio_file": "../audio/ch00_0037.mp3"
+    },
+    {
+      "chunk_id": "ch00_0038",
+      "source_file": "../chunks/ch00_0038.txt",
+      "audio_file": "../audio/ch00_0038.mp3"
+    },
+    {
+      "chunk_id": "ch01_0001",
+      "source_file": "../chunks/ch01_0001.txt",
+      "audio_file": "../audio/ch01_0001.mp3"
+    }
+  ]
+}

@@ -1,0 +1,241 @@
+{
+  "project": "audiobook_text_prep",
+  "created_at": "2026-06-17T01:05:05.280703+00:00",
+  "_sample_note": "Trimmed SAMPLE manifest for the local-audiobook-generator repo. Only the ch01 source file and its first three chunks are kept. The real manifest from the Book Writer repo contains every chapter and ~900+ chunks. Windows-style absolute paths are preserved verbatim from the source-of-truth machine.",
+  "settings": {
+    "target_min_chars": 1500,
+    "target_max_chars": 1800,
+    "hard_max_chars": 2000,
+    "preserve_paragraphs": true,
+    "preserve_headings": true,
+    "normalize_quotes": false,
+    "normalize_whitespace": true,
+    "strip_markdown": true,
+    "sentence_split_strategy": "safe_boundary_first",
+    "pronunciation_guide_path": "C:\\Users\\tmviz\\RiderProjects\\RoadBeneathDragonsWings\\reviews\\2026-06-13-narrator-pronunciation-guide.md",
+    "pronunciation_guide_loaded": true,
+    "pronunciation_rules_loaded": 50
+  },
+  "source_files": [
+    {
+      "source_file_id": "ch01",
+      "path": "C:\\Users\\tmviz\\RiderProjects\\RoadBeneathDragonsWings\\chapters\\Chapter 01 - The First Broken Seal.txt",
+      "display_name": "Chapter 01 - The First Broken Seal",
+      "detected_chapter": "01",
+      "source_hash": "6cfec3c444f94ebe5e17e82bd2a455d992be90e48ff88ae18990c00b49ce9af4",
+      "character_count": 30456,
+      "estimated_chunks": 17,
+      "pronunciation": {
+        "rules_loaded": 54,
+        "rules_applied": 4,
+        "substitutions_total_count": 45,
+        "original_source_hash": "40805b44ecac8bcf2dda9b156cd5ed530e1ba7ed4df98d2cb9556ede4396339b",
+        "original_character_count": 30401,
+        "post_substitution_character_count": 30456,
+        "applied": [
+          {
+            "original": "Dossi",
+            "replacement": "DAH-see",
+            "count": 28
+          },
+          {
+            "original": "Aaric",
+            "replacement": "Eric",
+            "count": 13
+          },
+          {
+            "original": "Tiamat",
+            "replacement": "Tia-mat",
+            "count": 2
+          },
+          {
+            "original": "Bahamut",
+            "replacement": "bah-HAH-mutt",
+            "count": 2
+          }
+        ]
+      }
+    }
+  ],
+  "chunks": [
+    {
+      "chunk_id": "ch01_0001",
+      "sequence_global": 42,
+      "sequence_in_source": 1,
+      "source_file_id": "ch01",
+      "source_file": "C:\\Users\\tmviz\\RiderProjects\\RoadBeneathDragonsWings\\chapters\\Chapter 01 - The First Broken Seal.txt",
+      "chunk_text_file": "C:\\Users\\tmviz\\RiderProjects\\RoadBeneathDragonsWings\\audiobook-prep\\book-1\\chunks\\ch01_0001.txt",
+      "text": "Chapter 1: The First Broken Seal\n\nThe road had begun in a tavern.\n\nNot the road of childhood — that had belonged to Tomas Vale, to rooms left before dawn, names worn thin, and towns abandoned before they could become home. That road had ended in Brindleford, in smoke, in a cart’s shadow, and in DAH-see’s cloak thrown around a boy who had no father left to follow.\n\nYears lay between that boy and the man Gilbert had become. DAH-see had given him work before he gave him lessons, and lessons before he gave him trust. Gilbert learned steel, hunger, watchfulness, and the hard arithmetic of the road. He grew taller. His hands hardened. The name de Vere settled on him until even grief answered to it.\n\nBy the second year of his wandering with the company, he had seen cities rot from beneath their own stones. He had watched men with clean hands buy murder by the ounce and measure out betrayal in careful lines of ink. He had heard prophecies spoken in voices that did not belong to the mouths that shaped them, and he had learned, slowly and painfully, that dragons were not the worst things in the world that wore scales.\n\nYet the beginning remained uncertain.\n\nThat troubled him more than he liked to admit.\n\nA man wanted the first step of a road to be clear. He wanted to look back and say, There. There was the place where mud gave way to stone. There was the moment when chance became purpose. There was the last breath of one life, and the first breath of the next.\n\nMemory offered no such kindness.\n\nMemory was not a clerk, dutiful and patient, sorting truth from year to year. Memory was a beggar with a sack full of broken things. It kept what it pleased. It cast away what a man might have sworn he would never forget. A face could remain while a name vanished.",
+      "character_count": 1774,
+      "word_count": 328,
+      "paragraph_count": 10,
+      "sentence_count": 26,
+      "starts_with_heading": true,
+      "ends_at_sentence_boundary": true,
+      "ends_at_paragraph_boundary": false,
+      "forced_sentence_split": false,
+      "source_start_char": 0,
+      "source_end_char": 1774,
+      "text_hash": "46a8fdd2369e408aac809cfbf04c6e8f05491c06c2f47327aaef09cb68ce7e8d",
+      "context": {
+        "previous_chunk_id": "ch00_5_0001",
+        "next_chunk_id": "ch01_0002",
+        "first_sentence": "Chapter 1: The First Broken Seal",
+        "last_sentence": "A face could remain while a name vanished.",
+        "previous_context": "The Burning Town",
+        "next_context": "A smell could linger after a whole conversation had been swallowed by years."
+      },
+      "speechify": {
+        "status": "not_generated",
+        "voice_id": null,
+        "model": null,
+        "audio_format": "mp3",
+        "requested_at": null,
+        "completed_at": null,
+        "api_endpoint": "/v1/audio/speech",
+        "billable_characters": null,
+        "estimated_cost_usd": null,
+        "audio_file": null,
+        "speech_marks_file": null,
+        "api_response_metadata_file": null,
+        "generation_attempts": []
+      },
+      "validation": {
+        "status": "not_validated",
+        "whisper_passes": [],
+        "overall_similarity": null,
+        "missing_text_flags": [],
+        "artifact_flags": [],
+        "human_review_required": false,
+        "approved_for_final": false
+      },
+      "repair": {
+        "repair_status": "not_needed",
+        "repair_items": [],
+        "patched_audio_file": null,
+        "repair_notes": []
+      }
+    },
+    {
+      "chunk_id": "ch01_0002",
+      "sequence_global": 43,
+      "sequence_in_source": 2,
+      "source_file_id": "ch01",
+      "source_file": "C:\\Users\\tmviz\\RiderProjects\\RoadBeneathDragonsWings\\chapters\\Chapter 01 - The First Broken Seal.txt",
+      "chunk_text_file": "C:\\Users\\tmviz\\RiderProjects\\RoadBeneathDragonsWings\\audiobook-prep\\book-1\\chunks\\ch01_0002.txt",
+      "text": "A smell could linger after a whole conversation had been swallowed by years. A single word might stand sharp and bright in the mind while the road around it faded into mist.\n\nSuch was the memory of men.\n\nSuch, perhaps, was mercy.\n\nHe remembered the tavern clearly enough.\n\nIt had been a low, warm place, old in the way that taverns were old, with beams blackened by smoke and tables scarred by knives, dice, mugs, and the restless hands of men with too many stories and too little coin. The rafters trapped a gray-blue haze above the common room. Spilled ale had soaked so deeply into the floorboards that the smell seemed part of the wood itself. Somewhere near the hearth, a pot of stew bubbled with more ambition than meat. Men laughed too loudly. Dice clicked. A chair scraped. A serving girl cursed a wandering hand with such artful precision that half the room applauded and the other half took great care with where they placed their fingers.\n\nOutside, the world had troubles.\n\nInside, men pretended trouble knew how to wait politely at the door.\n\nGilbert had arrived with DAH-see.\n\nThat, too, he remembered.\n\nThey had taken the corner table without discussing it. DAH-see chose the seat with the wall behind him, as he always did, and Gilbert took the one beside him, close enough to hear a low word, far enough not to look like a boy waiting for instruction. When the serving girl came, DAH-see ordered bread enough for two and ale enough for one, then pushed the cup toward Gilbert after taking the first swallow himself.\n\nIt was not tenderness.\n\nDAH-see would have denied it if accused.\n\nBut care, after enough years, learned to disguise itself as habit.\n\nDAH-see had been older even then, though not old in the way of bent backs and trembling hands.",
+      "character_count": 1761,
+      "word_count": 310,
+      "paragraph_count": 14,
+      "sentence_count": 24,
+      "starts_with_heading": false,
+      "ends_at_sentence_boundary": true,
+      "ends_at_paragraph_boundary": false,
+      "forced_sentence_split": false,
+      "source_start_char": 1775,
+      "source_end_char": 3536,
+      "text_hash": "f915defd0fe2450ad0c964df03c3ef56bac5980a0167e517c61a4e2f1fb1aefa",
+      "context": {
+        "previous_chunk_id": "ch01_0001",
+        "next_chunk_id": "ch01_0003",
+        "first_sentence": "A smell could linger after a whole conversation had been swallowed by years.",
+        "last_sentence": "DAH-see had been older even then, though not old in the way of bent backs and trembling hands.",
+        "previous_context": "A face could remain while a name vanished.",
+        "next_context": "He was old as a knife was old after many uses; worn, honed, and all the more dangerous because of it."
+      },
+      "speechify": {
+        "status": "not_generated",
+        "voice_id": null,
+        "model": null,
+        "audio_format": "mp3",
+        "requested_at": null,
+        "completed_at": null,
+        "api_endpoint": "/v1/audio/speech",
+        "billable_characters": null,
+        "estimated_cost_usd": null,
+        "audio_file": null,
+        "speech_marks_file": null,
+        "api_response_metadata_file": null,
+        "generation_attempts": []
+      },
+      "validation": {
+        "status": "not_validated",
+        "whisper_passes": [],
+        "overall_similarity": null,
+        "missing_text_flags": [],
+        "artifact_flags": [],
+        "human_review_required": false,
+        "approved_for_final": false
+      },
+      "repair": {
+        "repair_status": "not_needed",
+        "repair_items": [],
+        "patched_audio_file": null,
+        "repair_notes": []
+      }
+    },
+    {
+      "chunk_id": "ch01_0003",
+      "sequence_global": 44,
+      "sequence_in_source": 3,
+      "source_file_id": "ch01",
+      "source_file": "C:\\Users\\tmviz\\RiderProjects\\RoadBeneathDragonsWings\\chapters\\Chapter 01 - The First Broken Seal.txt",
+      "chunk_text_file": "C:\\Users\\tmviz\\RiderProjects\\RoadBeneathDragonsWings\\audiobook-prep\\book-1\\chunks\\ch01_0003.txt",
+      "text": "He was old as a knife was old after many uses; worn, honed, and all the more dangerous because of it. His face seemed made for squinting at bad bargains. His mouth could turn a pleasant word into a warning without changing shape. He had taught Gilbert much, though Gilbert had not always known he was being taught.\n\nSword-work, yes. Shield-work. Where to put his feet when mud wanted to steal them. How to watch a man’s shoulders rather than his blade. How to hear the lie in a merchant’s price before the lie found words.\n\nBut DAH-see had taught more than steel.\n\nHe remembered names, roads, debts, prices, and obligations. Gilbert did not know then how much of their future would depend on someone stubborn enough to keep account of what others preferred to forget. He knew the difference between a promise and a promise worth believing. He knew which smiles belonged to honest fools, which to dishonest fools, and which to men who had long ago ceased being fools at all. In those days, Gilbert left such matters to him. A young man with a strong arm and a good shield often mistook decisiveness for wisdom. Gilbert had been no different.\n\nEric had been with them as well.\n\nQuiet, or quiet enough when silence served. He had sharp eyes and quicker hands, and a past that sat on him like a cloak worn inside out. Some men carried their histories openly, like banners. Some buried them. Eric’s followed him at a distance, close enough to be seen in the turn of his head, far enough that no decent man could name it without invitation. Even then, there was a mercy in him he kept hidden as carefully as any stolen thing, as though kindness were another weakness waiting to be named.\n\nGilbert had learned early not to pull too hard at such threads.",
+      "character_count": 1746,
+      "word_count": 315,
+      "paragraph_count": 7,
+      "sentence_count": 25,
+      "starts_with_heading": false,
+      "ends_at_sentence_boundary": true,
+      "ends_at_paragraph_boundary": true,
+      "forced_sentence_split": false,
+      "source_start_char": 3537,
+      "source_end_char": 5283,
+      "text_hash": "047d5da7af15726826a6c25d8fca2b755680c2123536dd306d8e0b86efd6b805",
+      "context": {
+        "previous_chunk_id": "ch01_0002",
+        "next_chunk_id": "ch01_0004",
+        "first_sentence": "He was old as a knife was old after many uses; worn, honed, and all the more dangerous because of it.",
+        "last_sentence": "Gilbert had learned early not to pull too hard at such threads.",
+        "previous_context": "DAH-see had been older even then, though not old in the way of bent backs and trembling hands.",
+        "next_context": "He suspected Eric had been a thief once."
+      },
+      "speechify": {
+        "status": "not_generated",
+        "voice_id": null,
+        "model": null,
+        "audio_format": "mp3",
+        "requested_at": null,
+        "completed_at": null,
+        "api_endpoint": "/v1/audio/speech",
+        "billable_characters": null,
+        "estimated_cost_usd": null,
+        "audio_file": null,
+        "speech_marks_file": null,
+        "api_response_metadata_file": null,
+        "generation_attempts": []
+      },
+      "validation": {
+        "status": "not_validated",
+        "whisper_passes": [],
+        "overall_similarity": null,
+        "missing_text_flags": [],
+        "artifact_flags": [],
+        "human_review_required": false,
+        "approved_for_final": false
+      },
+      "repair": {
+        "repair_status": "not_needed",
+        "repair_items": [],
+        "patched_audio_file": null,
+        "repair_notes": []
+      }
+    }
+  ],
+  "summary": {
+    "_note": "summary block trimmed to reflect this 3-chunk sample",
+    "total_source_files": 1,
+    "total_chunks": 3
+  }
+}

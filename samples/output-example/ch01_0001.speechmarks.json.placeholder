@@ -1,0 +1,10 @@
+Placeholder. Demonstrates the SIDECAR NAMING ONLY.
+
+Every per-chunk mp3 (ch01_0001.mp3) gets a sibling speechmark JSON with the
+same stem and a .speechmarks.json suffix:
+
+    _gen/ch01/ch01_0001.mp3
+    _gen/ch01/ch01_0001.speechmarks.json   <-- this file
+
+For the actual JSON shape, see ../speechmarks/ch07_6_0001.speechmarks.json
+(a real, small example) and the README "Speechmark sidecar" section.

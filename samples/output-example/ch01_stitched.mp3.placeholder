@@ -1,0 +1,9 @@
+Placeholder. INTERNAL stitched chapter audio.
+
+The batch pipeline concatenates a chapter's best per-chunk mp3s into:
+
+    _gen/ch01/ch01_stitched.mp3
+
+This is the pre-delivery name (keyed on chapter_id, e.g. "ch01"). The final
+delivery step renames it to the human chapter name and sets ID3 tags --
+see "Chapter 01 - The First Broken Seal.mp3.placeholder" in this folder.

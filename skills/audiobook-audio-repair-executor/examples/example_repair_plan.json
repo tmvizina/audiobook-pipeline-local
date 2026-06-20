@@ -1,0 +1,82 @@
+{
+  "chapter_id": "chapter_05",
+  "source_text_file": "Chapter 05.txt",
+  "original_audio_file": "audio/chapter_05.wav",
+  "chunk_manifest_file": "chunk_manifest.json",
+  "qa_report_file": "reports/chapter_05_qa_report.md",
+  "patched_audio_file": "audiobook_repairs/chapter_05/patched/chapter_05_repaired_v001.wav",
+  "out_dir": "audiobook_repairs/chapter_05",
+  "generated_at": "2026-06-12T05:00:00+00:00",
+  "issues": [
+    {
+      "issue_id": "ch05_missing_003",
+      "chapter_id": "chapter_05",
+      "issue_type": "missing_text",
+      "expected_text": "The road had not forgiven them. It had only waited.",
+      "repair_text": "The road had not forgiven them. It had only waited.",
+      "target_chunk_id": "chapter_05_chunk_018",
+      "original_chunk_file": "audio/chunks/chapter_05/chapter_05.part-018.mp3",
+      "estimated_timestamp": 734.22,
+      "placement_confidence": "high",
+      "decision": "regenerate",
+      "patch_strategy": "insert",
+      "status": "planned"
+    },
+    {
+      "issue_id": "ch05_truncated_004",
+      "chapter_id": "chapter_05",
+      "issue_type": "clipped_ending",
+      "expected_text": "and from somewhere beyond the ledger, she heard a horn.",
+      "repair_text": " she heard a horn.",
+      "estimated_timestamp": 1198.4,
+      "placement_confidence": "medium",
+      "decision": "regenerate",
+      "patch_strategy": "append",
+      "status": "planned"
+    },
+    {
+      "issue_id": "ch05_mispronunciation_007",
+      "chapter_id": "chapter_05",
+      "issue_type": "bad_pronunciation",
+      "expected_text": "the village of Saerloon",
+      "repair_text": "the village of Saerloon",
+      "range_start": 412.18,
+      "range_end": 414.22,
+      "placement_confidence": "high",
+      "decision": "replace",
+      "patch_strategy": "replace",
+      "status": "planned"
+    },
+    {
+      "issue_id": "ch05_hallucinated_009",
+      "chapter_id": "chapter_05",
+      "issue_type": "hallucinated_wording",
+      "expected_text": "He heard her laugh, and that was enough.",
+      "range_start": 1502.0,
+      "range_end": 1505.3,
+      "decision": "ignore",
+      "notes": "acceptable paraphrase — not worth a repair.",
+      "status": "ignored"
+    },
+    {
+      "issue_id": "ch05_chunk_023_corrupt",
+      "chapter_id": "chapter_05",
+      "issue_type": "corrupted_audio",
+      "target_chunk_id": "chapter_05_chunk_023",
+      "decision": "regenerate",
+      "patch_strategy": "rebuild_from_chunks",
+      "status": "planned"
+    },
+    {
+      "issue_id": "ch05_manual_repair_015",
+      "chapter_id": "chapter_05",
+      "issue_type": "missing_text",
+      "expected_text": "Volo's voice cracked. 'I told you,' he said. 'I told all of you.'",
+      "estimated_timestamp": 1822.5,
+      "decision": "manual",
+      "patch_strategy": "insert",
+      "repair_audio_path": "ch05_manual_repair_015.wav",
+      "status": "planned"
+    }
+  ]
+}
