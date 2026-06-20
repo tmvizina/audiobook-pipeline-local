@@ -11,3 +11,7 @@ config/.env
 # keep the small curated sample audio even though audio is large elsewhere
 !samples/output-example/*.mp3
 !samples/**/*.mp3
+
+# orchestrator crash log (runtime)
+_crash.log
+**/_crash.log
