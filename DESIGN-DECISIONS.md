@@ -50,6 +50,18 @@ is the naming/tagging rule, not the bytes.
 - Verified end-to-end: dry-run reports missing stitched audio; a real ffmpeg pass on
   the sample produced `Chapter 01 - The First Broken Seal.mp3` with
   title/album/track/artist/genre confirmed via `ffprobe`.
+- **Made local self-repair first-class** with `scripts/self_repair.py` — a thin
+  wrapper over `skills/audiobook-batch-pipeline/scripts/batch_pipeline.py` scoped to
+  repairing ALREADY-generated chapters (audit → auto-triage → repair → re-audit →
+  re-stitch; existing good audio reused). Gated by default; `--apply` →
+  `--auto-apply`, `--autonomous` → `--autonomous`; `--passes` → `--max-repair-passes`.
+  The full repair toolkit already existed (repair_executor.py + audit package); this
+  just gives it one discoverable entry point and a README section. The capability is
+  intentionally the *light/cheap* loop — heavy GPU refinement stays in the
+  cloud-audiobook-repairer repo.
+- Verified: `self_repair.py` compiles, `--help` works, and it correctly locates +
+  invokes the orchestrator (a bogus `--prep-root` surfaces batch_pipeline's own
+  "Manifest not found", proving the chain is wired).
 
 ## Open questions
 - Speechify auth/config lives in `speechify_config.json`; confirm no secrets are

@@ -176,11 +176,12 @@ local-audiobook-generator/
 │   ├── audiobook-batch-pipeline/      orchestrates generate→audit→light-repair→stitch
 │   ├── audiobook-audit/               the QA pass (Whisper transcribe + fuzzy align)
 │   └── audiobook-audio-repair-executor/  the LIGHT repair pass
-├── scripts/                ← standalone reference copies of the key scripts
+├── scripts/                ← entry points + standalone reference copies
+│   ├── self_repair.py                 ★ LOCAL self-repair loop (audit→triage→repair→re-audit→re-stitch)
+│   ├── name_and_tag_chapters.py       rename stitched mp3s to "Chapter NN - Title.mp3" + set ID3 album/title/track
 │   ├── speechify_lite.py              local Speechify client (per-chunk mp3 + speechmarks)
-│   ├── generate_speechify_repairs.py  synthesize repair audio for flagged passages
-│   ├── update_manifest_from_speechify.py  write generated-audio refs back into the manifest
-│   └── name_and_tag_chapters.py       rename stitched mp3s to "Chapter NN - Title.mp3" + set ID3 album/title/track
+│   ├── generate_speechify_repairs.py  synthesize repair audio for flagged passages (reference copy)
+│   └── update_manifest_from_speechify.py  write generated-audio refs back into the manifest
 ├── config/
 │   └── speechify_config.json          voice/model/url/api_key (key SCRUBBED — fill yours in)
 └── samples/
@@ -196,6 +197,52 @@ local-audiobook-generator/
 > `skills/audiobook-audio-repair-executor/scripts/`, where those siblings live.
 > `speechify_lite.py` and `update_manifest_from_speechify.py` are self-contained
 > (`speechify_lite.py` needs `httpx`; the manifest script is stdlib-only).
+
+---
+
+## Self-repair (local, no cloud)
+
+This repo can **fix its own audio locally** — you do not need the cloud repairer
+for the cheap pass. The first-class entry point is **`scripts/self_repair.py`**,
+which drives, per chapter:
+
+```
+audit (Whisper vs source) → auto-triage → repair (regenerate + splice bad spans)
+   → RE-audit → repair again (up to --passes) → re-stitch
+```
+
+Existing good audio is **reused** — only flagged spans are regenerated.
+
+```bash
+# 1) GATED (default): audit + write the repair PLAN for inspection — patches nothing
+python scripts/self_repair.py --prep-root /path/to/audiobook-prep/book-1 \
+    --chapters ch08,ch09
+
+# 2) apply the repairs (2 audit→repair passes) then re-stitch
+python scripts/self_repair.py --prep-root /path/to/audiobook-prep/book-1 \
+    --chapters ch08,ch09 --apply --passes 2
+
+# 3) fully unattended self-repair of the next unprocessed chapters
+python scripts/self_repair.py --prep-root /path/to/audiobook-prep/book-1 \
+    --autonomous --whisper-model large-v3
+```
+
+**Modes:** default is **gated** (plan only, nothing patched); `--apply` patches
+automatically; `--autonomous` patches every flagged sentence with strict triage and
+self-verifies via A–F grading, escalating only judge-vetoed or grade-D/F repairs.
+
+`self_repair.py` is a thin wrapper over the orchestrator; the underlying pieces are
+also runnable directly:
+
+| Need | Run |
+|---|---|
+| The whole self-repair loop | `scripts/self_repair.py` → `skills/audiobook-batch-pipeline/scripts/batch_pipeline.py` |
+| Audit only (find defects, emit report) | `skills/audiobook-audit/audit_audiobook.py --manifest … --audio-dir … --out …` |
+| Repair one chapter from a QA report | `skills/audiobook-audio-repair-executor/scripts/repair_executor.py --manifest … --qa-report … --source-text … --audio … --out … [--dry-run│--execute│--full-repair]` |
+
+> Heavy/expensive refinement (parallel Whisper over the **whole book** on a GPU,
+> per-chapter repair fan-out at scale) lives in the separate **cloud-audiobook-repairer**
+> repo. This local loop is the cheap one that runs on your laptop.
 
 ---
 
@@ -255,10 +302,10 @@ access needed.
    samples/speechmarks/ch07_6_0001.speechmarks.json           (real speechmark shape)
    ```
 
-3. **Audit** transcribes each chunk and aligns it to its source text, flagging
-   likely defects. **Light repair** regenerates only the bad chunks. (Both are
-   skill-driven; see `skills/audiobook-audit/` and
-   `skills/audiobook-audio-repair-executor/`.)
+3. **Audit + self-repair** — `scripts/self_repair.py` transcribes each chunk,
+   aligns it to its source text, flags likely defects, regenerates only the bad
+   spans, re-audits, and re-stitches. Gated by default (plan only); `--apply` or
+   `--autonomous` to patch. See **[Self-repair (local, no cloud)](#self-repair-local-no-cloud)**.
 
 4. **Stitch** concatenates the chapter's chunks into the internal
    `ch01_stitched.mp3`:
